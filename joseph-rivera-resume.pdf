@@ -1,0 +1,86 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en-US) >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4780 >>
+stream
+BT /F2 28 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 742 Tm (JOSEPH RIVERA) Tj ET
+BT /F2 10 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 716 Tm (PLATFORM ENGINEERING  /  DEVSECOPS  /  AGENTIC AI) Tj ET
+BT /F1 10 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 698 Tm (Tampa, FL  |  LinkedIn: joseph-i-rivera  |  GitHub: MrRandomInternetDude) Tj ET
+0.77 0.81 0.86 RG 0.6 w 48 679 m 564 679 l S
+BT /F2 11 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 663 Tm (PROFESSIONAL SUMMARY) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 645 Tm (Platform engineer with 3+ years at DTCC building infrastructure, release, and security automation for) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 631 Tm (regulated financial services. Builds agentic AI with Amazon Bedrock AgentCore and Kiro, with an) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 617 Tm (emphasis on repeatable delivery, automated checks, and human approval for sensitive changes.) Tj ET
+0.77 0.81 0.86 RG 0.6 w 48 597 m 564 597 l S
+BT /F2 11 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 581 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+BT /F2 11 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 563 Tm (DTCC | Platform Engineering Senior Associate) Tj ET
+BT /F1 10 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 547 Tm (Tampa, FL  |  Jan 2023 - Present) Tj ET
+0.13 0.17 0.23 rg 49 533 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 530 Tm (Built a Python-based analyst skill for a knowledge agent on Amazon Bedrock AgentCore, integrating) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 516 Tm (the tools with AWS Lambda and validating them end to end.) Tj ET
+0.13 0.17 0.23 rg 49 501 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 498 Tm (Created a Kiro skill to convert legacy scheduler jobs into native Kubernetes job definitions and) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 484 Tm (used it to complete a modernization pilot. Built tools for database schema conversion and) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 470 Tm (technical documentation.) Tj ET
+0.13 0.17 0.23 rg 49 455 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 452 Tm (Wrote a DevOps AI agent blueprint with a versioned skill library, code-quality checks, and) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 438 Tm (approval gates. Added guidance and hooks for running checks during development.) Tj ET
+0.13 0.17 0.23 rg 49 423 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 420 Tm (Triaged 26 static-analysis findings, fixed security weaknesses, and validated the changes with) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 406 Tm (tests. Updated an automation delivery pipeline to release only CI-signed artifacts.) Tj ET
+0.13 0.17 0.23 rg 49 391 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 388 Tm (Developed and released Chef cookbooks across six environment tiers. Built Ansible Automation) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 374 Tm (Platform playbooks, expanded change-record validation, and improved reliability of AWS deployment) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 360 Tm (workflows.) Tj ET
+0.13 0.17 0.23 rg 49 345 3 3 re f
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 342 Tm (Built Angular interfaces and Python services for engineering teams, including a disaster-recovery) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 328 Tm (readiness dashboard. Wrote unit tests for 16 modules and supported migration to maintained) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 60 314 Tm (automation.) Tj ET
+0.77 0.81 0.86 RG 0.6 w 48 294 m 564 294 l S
+BT /F2 11 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 278 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 260 Tm (AI: Amazon Bedrock AgentCore, Kiro, AWS Lambda, Model Context Protocol, spec-driven development, agent) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 246 Tm (guardrails.) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 228 Tm (Infrastructure and delivery: AWS, Terraform, Chef Infra, Ansible Automation Platform, Jenkins,) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 214 Tm (Kubernetes, Git, CI/CD, code signing, and change control.) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 196 Tm (Development: Python, TypeScript, Angular, JavaScript, Node.js, Bash, Ruby, REST APIs, automated) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 182 Tm (testing, and technical writing.) Tj ET
+0.77 0.81 0.86 RG 0.6 w 48 162 m 564 162 l S
+BT /F2 11 Tf 0.10 0.22 0.36 rg 1 0 0 1 48 146 Tm (TRAINING & OPEN SOURCE) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 128 Tm (AWS Skill Builder: Building Production-Ready AI Agents with Amazon Bedrock AgentCore \(10.5-hour course,) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 114 Tm (2026\).) Tj ET
+BT /F1 10.5 Tf 0.13 0.17 0.23 rg 1 0 0 1 48 96 Tm (GitHub: Arctic Code Vault Contributor \(2020 GitHub Archive Program\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Joseph Rivera - Resume) /Author (Joseph Rivera) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000135 00000 n 
+0000000271 00000 n 
+0000000341 00000 n 
+0000000416 00000 n 
+0000005248 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+5325
+%%EOF
