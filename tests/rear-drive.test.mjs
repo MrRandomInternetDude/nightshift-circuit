@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import {stepDriving as previous} from '../assets/driving-v3.mjs'
+import {stepDriving as rearDrive} from '../assets/driving-v4.mjs'
+const car=(changes={})=>({x:0,z:0,heading:0,vx:0,vz:-16,slip:0,points:0,...changes})
+const input=(changes={})=>({forward:1,back:0,left:.77,right:0,brake:true,...changes})
+const speed=c=>Math.hypot(c.vx,c.vz)
+const side=c=>Math.abs(c.vx*Math.cos(c.heading)+c.vz*Math.sin(c.heading))
+function run(fn,c,i,t,hz=60){for(let n=0;n<Math.round(t*hz);n++) fn(c,i,1/hz);return c}
+const before=run(previous,car(),input(),1)
+const powered=run(rearDrive,car(),input(),1)
+const coast=run(rearDrive,car(),input({forward:0}),1)
+const straight=run(rearDrive,car(),input({left:0,brake:false}),1)
+assert(powered.points > 50 && powered.slip > 1.55,'A sustained drift still scores')
+assert(speed(powered) >= speed(before)+.7 && speed(powered)>15.35,'A powered slide carries most of its entry speed')
+assert(speed(straight)>speed(powered)+3,'A drift still trades some speed for sliding')
+assert(speed(powered)>speed(coast)+5,'Lifting the throttle sheds more speed')
+assert(Math.abs(run(rearDrive,car(),input(),1/60).heading) < Math.abs(run(previous,car(),input(),1/60).heading)*.35)
+const caught=run(rearDrive,{...powered},input({left:0,right:.3,brake:false,forward:.6}),.25)
+assert(side(caught) < side(powered)*.65,'Countersteer and brake release catch the slide')
+assert(speed(caught)>9)
+assert(Math.abs(speed(run(rearDrive,car(),input(),1,30))-speed(run(rearDrive,car(),input(),1,120)))<.6)
+const rolling=run(rearDrive,car({vx:0,vz:0,yawRate:10}),input({forward:0}),.05)
+assert.equal(rolling.heading,0)
+assert.equal(rolling.yawRate,0)
+console.log({previousDrift:speed(before),newDrift:speed(powered),lifted:speed(coast),straight:speed(straight),slip:powered.slip})
