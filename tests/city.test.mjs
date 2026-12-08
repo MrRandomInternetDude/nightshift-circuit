@@ -5,10 +5,10 @@ import {TAMPA_BRIDGES,TAMPA_LANDMARKS,RIVER_PATH,bridgeAt,reservedLot,riverBanks
 import {buildTampa} from '../assets/tampa-scene-v1.mjs'
 import {DAVIS_STOPS,classicIslandSurface} from '../assets/davis-classic-r3.mjs'
 import {buildDavisClassic} from '../assets/davis-classic-scene-r3.mjs'
-import {classicRoute,makeClassicTour} from '../assets/classic-auto-route-r3.mjs'
+import {classicRoute,makeClassicTour} from '../assets/classic-auto-route-r5.mjs'
 import {stepDriving} from '../assets/driving-classic-davis-r2.mjs'
-const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r4.js',import.meta.url),'utf8')
-const app = fs.readFileSync(new URL('../assets/index-classic-davis-r4.js',import.meta.url),'utf8')
+const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r5.js',import.meta.url),'utf8')
+const app = fs.readFileSync(new URL('../assets/index-classic-davis-r5.js',import.meta.url),'utf8')
 const html = fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')
 const stopCode = app.match(/,y=(\[\{id:`garage`.*?\.\.\.NEW_STOPS\.filter\(stop=>stop\.id===`recovery`\)\]),b=/)?.[1]
 assert(stopCode)
@@ -54,8 +54,8 @@ c.x=CITY_LIMIT-.01;c.z=0;c.heading=Math.PI/2;c.vx=20;c.vz=0
 stepDriving(c,input,1/60,obstacles)
 assert.equal(c.x,CITY_LIMIT)
 assert(c.vx<0)
-assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r4.js'))
-assert(html.includes('index-classic-davis-r4.js') && html.includes('mobile-drive-v2.css'))
+assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r5.js'))
+assert(html.includes('index-classic-davis-r5.js') && html.includes('mobile-drive-v2.css'))
 assert.equal(TAMPA_BRIDGES.length,3)
 assert.equal(TAMPA_LANDMARKS.length,5)
 assert(RIVER_PATH.startsWith('M ') && RIVER_PATH.endsWith(' Z'))
@@ -109,7 +109,7 @@ assert(driftFrames>30)
 assert.deepEqual(stops.map(s=>s.id),['garage','agent','security','cloud','systems','training','github','recovery'])
 assert(!app.includes('...DAVIS_STOPS')&&scene.includes('davisScenerySigns(t)'))
 assert(app.includes('onSelect:tourStop')&&app.includes('scrollIntoView')&&app.includes('Take wheel'))
-assert(app.indexOf('t.current?.cancelTour();re||x(!0)')>0)
+assert(app.includes('t.current?.cancelTour();x(true)')&&app.includes('bindThumbTrack(viewport'))
 assert(scene.includes('if(tour&&Object.values(c).some(Boolean))cancelTour()'))
 console.log('Verified auto tours to eight résumé-only stops, the airport remains scenery, and manual takeover is wired.')
 const lifecycle=scene.match(/function cancelTour\(\)\{.*?\}\nfunction driveTo\(.*?\n/s)?.[0]

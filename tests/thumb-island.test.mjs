@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {thumbControls as thumb} from '../assets/thumb-input-r5.mjs'
 import {stepDriving} from '../assets/driving-classic-davis-r2.mjs'
 import {DAVIS_STOPS,classicIslandSurface,advanceClassicIsland} from '../assets/davis-classic.mjs'
-const code=fs.readFileSync(new URL('../assets/index-classic-davis-r4.js',import.meta.url),'utf8')
-const src=code.match(/function S\(e,t\)\{.*?(?=var ae=)/)?.[0]
-assert(src,'shared game thumb gesture must remain wired')
-const thumb=Function('ie',src+';return S;')({forward:0,back:0,left:0,right:0,brake:false})
+const code=fs.readFileSync(new URL('../assets/index-classic-davis-r5.js',import.meta.url),'utf8')
 assert.deepEqual(thumb(0,0),{forward:1,back:0,left:0,right:0,brake:false})
 assert.equal(thumb(68,0).brake,true)
 assert.equal(thumb(-68,0).left,1)
@@ -30,5 +28,5 @@ for(let i=0;i<105;i++){
 assert(onBridge&&car.z>134,'can drive into Davis Islands and up/down the bridge')
 assert.equal(classicIslandSurface(-94,182),null)
 assert(DAVIS_STOPS.every(s=>classicIslandSurface(s.x,s.z)))
-assert(code.includes('onPointerMove:le')&&code.includes('onLostPointerCapture:ce'))
+assert(code.includes('bindThumbTrack(viewport,window,document')&&code.includes('move:paintThumb'))
 console.log('Verified thumb mapping, exact classic downtown handling, three island stops, and bridge crossing.')
