@@ -3,7 +3,7 @@ import {CITY_LIMIT} from "./city-v3.mjs";
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 const smoothstep = x => x * x * (3 - 2 * x)
 
-export function stepDriving(car, input, dt, obstacles = []) {
+export function stepDriving(car, input, dt, obstacles = [], bounds = [-CITY_LIMIT, -CITY_LIMIT, CITY_LIMIT, CITY_LIMIT]) {
   dt = clamp(dt, 0, 0.04)
   const throttle = Number(input.forward) - Number(input.back)
   const power = clamp(throttle, 0, 1)
@@ -55,8 +55,9 @@ export function stepDriving(car, input, dt, obstacles = []) {
   if (hits(car.x, nextZ)) car.vz *= -0.24
   else car.z = nextZ
   for (const axis of ['x', 'z']) {
-    if (Math.abs(car[axis]) > CITY_LIMIT) {
-      car[axis] = Math.sign(car[axis]) * CITY_LIMIT
+    const [min,max] = axis === 'x' ? [bounds[0],bounds[2]] : [bounds[1],bounds[3]]
+    if (car[axis] < min || car[axis] > max) {
+      car[axis] = clamp(car[axis], min, max)
       car['v' + axis] *= -0.28
     }
   }
