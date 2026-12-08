@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {CITY_LIMIT,CITY_GROUND,MAP_EDGE,ROAD_LINES,LOT_CENTERS,NEW_STOPS} from '../assets/city-v3.mjs'
 import {stepDriving} from '../assets/driving-v4.mjs'
-const scene = fs.readFileSync(new URL('../assets/scene-night-v5.js',import.meta.url),'utf8')
-const app = fs.readFileSync(new URL('../assets/index-night-v5.js',import.meta.url),'utf8')
+const scene = fs.readFileSync(new URL('../assets/scene-platform-v6.js',import.meta.url),'utf8')
+const app = fs.readFileSync(new URL('../assets/index-platform-v6.js',import.meta.url),'utf8')
 const html = fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')
 const stopCode = app.match(/,y=(\[\{id:`garage`.*?\.\.\.NEW_STOPS\]),b=/)?.[1]
 assert(stopCode)
@@ -47,8 +47,9 @@ c.x=CITY_LIMIT-.01;c.z=0;c.heading=Math.PI/2;c.vx=20;c.vz=0
 stepDriving(c,input,1/60,obstacles)
 assert.equal(c.x,CITY_LIMIT)
 assert(c.vx<0)
-assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-night-v5.js'))
-assert(html.includes('index-night-v5.js') && html.includes('mobile-drive-v2.css'))
+assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-platform-v6.js'))
+assert(html.includes('index-platform-v6.js') && html.includes('mobile-drive-v2.css'))
 console.log(`Verified ${stops.length} signs, ${obstacles.length} obstacles, 7×7 clear roads, outer-stop driving and boundary.`)
+
 
 
