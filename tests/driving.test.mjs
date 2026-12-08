@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {stepDriving as tuned} from '../assets/driving-v1.mjs'
+import {stepDriving as firstTune} from '../assets/driving-v1.mjs'
+import {stepDriving as tuned} from '../assets/driving-v2.mjs'
 const legacy = fs.readFileSync(new URL('../assets/index-BBEy0Sio.js',import.meta.url),'utf8').match(/function re\(e,t,n,r=\[\]\)\{[^\n]+?(?=function x\(e,t,n=5\.4\))/)[0]
 const old = Function('return ('+legacy+')')()
 const car=(over={})=>({x:0,z:0,heading:0,vx:0,vz:-16,slip:0,points:0,...over})
@@ -38,3 +39,11 @@ const rate30=run(tuned,car(),brake,0.65,30)
 const rate120=run(tuned,car(),brake,0.65,120)
 assert(Math.hypot(rate30.x-rate120.x,rate30.z-rate120.z)<.7)
 console.log(JSON.stringify({legacySlip:baseline.slip,newSlip:before,afterCatch:side(caught),driftPoints:drift.points,legacyYaw:legacyHigh.heading,newYaw:highSpeed.heading}))
+
+const previousPowerSlide = run(firstTune,car(),brake,0.65)
+const speed = c=>Math.hypot(c.vx,c.vz)
+assert(speed(drift) > speed(previousPowerSlide) + 1)
+assert(speed(drift) < 16, 'Drift still costs speed')
+const coastingSlide = run(tuned, car(), input({forward:0, left:.77, brake:true}), 0.65)
+assert(speed(coastingSlide) < speed(drift) - 3, 'Lifting off still slows the car')
+console.log(JSON.stringify({driftV1:speed(previousPowerSlide),driftV2:speed(drift),coasting:speed(coastingSlide)}))

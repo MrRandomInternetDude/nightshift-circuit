@@ -1,0 +1,11 @@
+/* Give driving the space on phones; the portfolio stays below the game. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .cabinet, .game-column > .under { margin-inline: -8px; }
+  .cabinet {
+    height: clamp(340px, 82vh, 860px);
+    height: clamp(340px, calc(100svh - 116px), 860px);
+  }
+}
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .cabinet, .game-column > .under { margin-inline: -8px; }
+}
