@@ -7,24 +7,24 @@ import {DAVIS_STOPS,classicIslandSurface} from '../assets/davis-classic-r3.mjs'
 import {buildDavisClassic} from '../assets/davis-classic-scene-r3.mjs'
 import {classicRoute,makeClassicTour} from '../assets/classic-auto-route-r3.mjs'
 import {stepDriving} from '../assets/driving-classic-davis-r2.mjs'
-const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r3.js',import.meta.url),'utf8')
-const app = fs.readFileSync(new URL('../assets/index-classic-davis-r3.js',import.meta.url),'utf8')
+const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r4.js',import.meta.url),'utf8')
+const app = fs.readFileSync(new URL('../assets/index-classic-davis-r4.js',import.meta.url),'utf8')
 const html = fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')
-const stopCode = app.match(/,y=(\[\{id:`garage`.*?\.\.\.NEW_STOPS,\.\.\.DAVIS_STOPS\]),b=/)?.[1]
+const stopCode = app.match(/,y=(\[\{id:`garage`.*?\.\.\.NEW_STOPS\.filter\(stop=>stop\.id===`recovery`\)\]),b=/)?.[1]
 assert(stopCode)
-const stops = Function('NEW_STOPS','DAVIS_STOPS','return '+stopCode)(NEW_STOPS,[])
+const stops = Function('NEW_STOPS','return '+stopCode)(NEW_STOPS)
 const cityCode = scene.match(/function wl\(t\)\{[^\n]+(?=function Tl)/)?.[0]
 assert(cityCode, 'Use the actual scene layout for obstacle tests')
 const city = {children:[]}
 const signs = []
-const draw = Function('CITY_LIMIT','CITY_GROUND','ROAD_LINES','ROAD_SPACING','LOT_CENTERS','e','Cl','batchCityBoxes','bridgeAt','reservedLot','riverBanks','waterfrontObstacles','buildTampa','tampaRibbon','buildDavisClassic','classicDavisMesh',
+const draw = Function('CITY_LIMIT','CITY_GROUND','ROAD_LINES','ROAD_SPACING','LOT_CENTERS','e','Cl','batchCityBoxes','bridgeAt','reservedLot','riverBanks','waterfrontObstacles','buildTampa','tampaRibbon','buildDavisClassic','classicDavisMesh','davisScenerySigns',
   'const yl=x=>x,bl=yl,$=()=>({rotation:{}}),vi=class {rotation={};position={set(){}}},Ki=class{},oi=class{}; const Sl='+
   scene.match(/function Sl\(e\)\{.*?(?=function Cl)/)[0]+';return '+cityCode.replace('function wl(t){','function (t){'))
 city.add=()=>{}
-const obstacles = draw(CITY_LIMIT,CITY_GROUND,ROAD_LINES,32,LOT_CENTERS,stops,(_t,name)=>signs.push(name),()=>{},bridgeAt,reservedLot,riverBanks,waterfrontObstacles,args=>buildTampa({...args,sign:()=>{}}),()=>{},()=>[],()=>{})(city)
-assert.equal(stops.length,15)
-assert.equal(new Set(stops.map(s=>s.id)).size,15)
-assert.equal(signs.length,15)
+const obstacles = draw(CITY_LIMIT,CITY_GROUND,ROAD_LINES,32,LOT_CENTERS,stops,(_t,name)=>signs.push(name),()=>{},bridgeAt,reservedLot,riverBanks,waterfrontObstacles,args=>buildTampa({...args,sign:()=>{}}),()=>{},()=>[],()=>{},()=>{})(city)
+assert.equal(stops.length,8)
+assert.equal(new Set(stops.map(s=>s.id)).size,8)
+assert.equal(signs.length,8)
 assert.equal(ROAD_LINES.length,7)
 assert.equal(LOT_CENTERS.length,6)
 assert(CITY_LIMIT**2/76**2 > 2)
@@ -49,13 +49,13 @@ for(let i=0;i<245;i++){
   stepDriving(c,input,1/60,obstacles)
   visited ||= Math.hypot(96-c.x,-64-c.z)<5.4
 }
-assert(visited && c.z < -76,'Drive to Chester via the new east road past the old boundary')
+assert(visited && c.z < -76,'Drive along the open east road past the old boundary')
 c.x=CITY_LIMIT-.01;c.z=0;c.heading=Math.PI/2;c.vx=20;c.vz=0
 stepDriving(c,input,1/60,obstacles)
 assert.equal(c.x,CITY_LIMIT)
 assert(c.vx<0)
-assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r3.js'))
-assert(html.includes('index-classic-davis-r3.js') && html.includes('mobile-drive-v2.css'))
+assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r4.js'))
+assert(html.includes('index-classic-davis-r4.js') && html.includes('mobile-drive-v2.css'))
 assert.equal(TAMPA_BRIDGES.length,3)
 assert.equal(TAMPA_LANDMARKS.length,5)
 assert(RIVER_PATH.startsWith('M ') && RIVER_PATH.endsWith(' Z'))
@@ -90,7 +90,7 @@ assert(visuals.some(([,x,,z,w,,d])=>x===65&&z===246&&w===7.3&&d===23),'airport r
 assert(visuals.some(a=>a[0]==='#eee0be')&&islandSolids.length>=20,'residential detail')
 const allSolids=obstacles.concat(islandSolids)
 let driftFrames=0;
-for(const stop of [...stops,...DAVIS_STOPS]){
+for(const stop of stops){
   const car={x:0,z:61,heading:0,roadHeight:0,vx:0,vz:0,slip:0};
   const route=classicRoute(car,stop,allSolids)
   assert(route,stop.id)
@@ -106,10 +106,12 @@ for(const stop of [...stops,...DAVIS_STOPS]){
   assert.equal(Math.hypot(car.vx,car.vz),0)
 }
 assert(driftFrames>30)
+assert.deepEqual(stops.map(s=>s.id),['garage','agent','security','cloud','systems','training','github','recovery'])
+assert(!app.includes('...DAVIS_STOPS')&&scene.includes('davisScenerySigns(t)'))
 assert(app.includes('onSelect:tourStop')&&app.includes('scrollIntoView')&&app.includes('Take wheel'))
 assert(app.indexOf('t.current?.cancelTour();re||x(!0)')>0)
 assert(scene.includes('if(tour&&Object.values(c).some(Boolean))cancelTour()'))
-console.log('Verified auto tours to 19 stops, residential details and airport; manual takeover is wired.')
+console.log('Verified auto tours to eight résumé-only stops, the airport remains scenery, and manual takeover is wired.')
 const lifecycle=scene.match(/function cancelTour\(\)\{.*?\}\nfunction driveTo\(.*?\n/s)?.[0]
 assert(lifecycle,'tour state must be testable')
 const control=Function('classicRoute','makeClassicTour',`

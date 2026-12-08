@@ -20,10 +20,10 @@ for(const [tag,script,css] of assets){
   assert(tag.includes('crossorigin="anonymous"') && tag.includes('integrity="sha384-'+hash+'"'))
 }
 
-assert(html.includes('index-classic-davis-r3.js') && html.includes('portfolio-classic-davis-r3.css'))
+assert(html.includes('index-classic-davis-r4.js') && html.includes('portfolio-classic-davis-r3.css'))
 assert(html.includes('circuit-loading'))
-const freshEntry=fs.readFileSync(new URL('../assets/index-classic-davis-r3.js',import.meta.url),'utf8')
-const freshScene=fs.readFileSync(new URL('../assets/scene-classic-davis-r3.js',import.meta.url),'utf8')
-assert(freshEntry.includes('./scene-classic-davis-r3.js')&&freshScene.includes('./index-classic-davis-r3.js'))
+const freshEntry=fs.readFileSync(new URL('../assets/index-classic-davis-r4.js',import.meta.url),'utf8')
+const freshScene=fs.readFileSync(new URL('../assets/scene-classic-davis-r4.js',import.meta.url),'utf8')
+assert(freshEntry.includes('./scene-classic-davis-r4.js')&&freshScene.includes('./index-classic-davis-r4.js'))
 assert(freshEntry.includes('./driving-classic-davis-r2.mjs'))
 assert(!freshEntry.includes('./scene-platform-v6.js')&&!freshScene.includes('./index-platform-v6.js'))
