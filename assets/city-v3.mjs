@@ -10,8 +10,8 @@ export const NEW_STOPS = [
   {
     id: 'mern', name: 'MERN Motorworks', label: 'FULL-STACK', color: '#64f7be', x: 64, z: 72,
     meta: 'JavaScript across the stack', title: 'MERN: from browser to database',
-    summary: 'My MERN experience spans React interfaces, Express and Node.js services, and data in MongoDB.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js']
+    summary: 'My MERN experience spans React interfaces, Express and Node.js services, and data in MongoDB. I’ve also worked with Next.js for React-based web applications.',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Next.js']
   },
   {
     id: 'lamp', name: 'LAMP Foundry', label: 'WEB ENGINEERING', color: '#ffb76e', x: -96, z: 36,
