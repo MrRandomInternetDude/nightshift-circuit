@@ -12,14 +12,4 @@
 .portfolio-details .portfolio-note{font-size:.88em}
 @media(max-width:700px){.portfolio-projects{grid-template-columns:1fr}}
 
-/* North-up city view: preserve enough vertical room for both districts. */
-.map.geo-map{height:clamp(245px,39vh,375px);background:#124253}
-.map.geo-map text{font-size:13px}
-.map-credit{max-width:1200px;margin:16px auto 28px;padding:0 16px;color:#afbdd1;font-size:.8rem}
-.map-credit a{color:#84dfe3}
-@media(max-width:720px){.map.geo-map{height:clamp(225px,34vh,305px)}}
-.map-stop{cursor:pointer;outline:none}
-.map-stop:focus-visible circle,.map-stop:hover circle{stroke:#fff;stroke-width:3px}
-.autodrive-status{position:absolute;z-index:4;left:50%;bottom:13px;transform:translateX(-50%);display:flex;gap:9px;align-items:center;justify-content:center;max-width:calc(100% - 28px);padding:7px 9px;border:1px solid #5ae8dc;border-radius:9px;background:#111929;color:#f5fcff;font:700 .78rem system-ui,sans-serif}
-.autodrive-status span{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.autodrive-status button{white-space:nowrap;cursor:pointer;color:#071620;background:#80eee2;border:0;border-radius:5px;padding:5px 7px;font-weight:700}
+.map.classic-island-map{height:clamp(208px,36vh,300px);background:#175264}
