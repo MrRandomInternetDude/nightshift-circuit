@@ -3,9 +3,12 @@ import fs from 'node:fs'
 import {CITY_LIMIT,CITY_GROUND,MAP_EDGE,ROAD_LINES,LOT_CENTERS,NEW_STOPS} from '../assets/city-v3.mjs'
 import {TAMPA_BRIDGES,TAMPA_LANDMARKS,RIVER_PATH,bridgeAt,reservedLot,riverBanks,tampaRoadPath,waterfrontObstacles} from '../assets/tampa-layout-v1.mjs'
 import {buildTampa} from '../assets/tampa-scene-v1.mjs'
+import {DAVIS_STOPS,classicIslandSurface} from '../assets/davis-classic-r3.mjs'
+import {buildDavisClassic} from '../assets/davis-classic-scene-r3.mjs'
+import {classicRoute,makeClassicTour} from '../assets/classic-auto-route-r3.mjs'
 import {stepDriving} from '../assets/driving-classic-davis-r2.mjs'
-const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r2.js',import.meta.url),'utf8')
-const app = fs.readFileSync(new URL('../assets/index-classic-davis-r2.js',import.meta.url),'utf8')
+const scene = fs.readFileSync(new URL('../assets/scene-classic-davis-r3.js',import.meta.url),'utf8')
+const app = fs.readFileSync(new URL('../assets/index-classic-davis-r3.js',import.meta.url),'utf8')
 const html = fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')
 const stopCode = app.match(/,y=(\[\{id:`garage`.*?\.\.\.NEW_STOPS,\.\.\.DAVIS_STOPS\]),b=/)?.[1]
 assert(stopCode)
@@ -51,8 +54,8 @@ c.x=CITY_LIMIT-.01;c.z=0;c.heading=Math.PI/2;c.vx=20;c.vz=0
 stepDriving(c,input,1/60,obstacles)
 assert.equal(c.x,CITY_LIMIT)
 assert(c.vx<0)
-assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r2.js'))
-assert(html.includes('index-classic-davis-r2.js') && html.includes('mobile-drive-v2.css'))
+assert(app.includes('ROAD_LINES.map') && app.includes('MAP_EDGE*2') && app.includes('scene-classic-davis-r3.js'))
+assert(html.includes('index-classic-davis-r3.js') && html.includes('mobile-drive-v2.css'))
 assert.equal(TAMPA_BRIDGES.length,3)
 assert.equal(TAMPA_LANDMARKS.length,5)
 assert(RIVER_PATH.startsWith('M ') && RIVER_PATH.endsWith(' Z'))
@@ -76,3 +79,48 @@ console.log(`Verified ${stops.length} signs, ${obstacles.length} obstacles, Tamp
 
 
 
+
+
+const visuals=[]
+const islandSolids=buildDavisClassic({
+  scene:city,box:(_s,...args)=>visuals.push(args),lit:x=>x,glow:x=>x,mesh:()=>{}
+})
+assert(DAVIS_STOPS.some(s=>s.id==='peter-knight'))
+assert(visuals.some(([,x,,z,w,,d])=>x===65&&z===246&&w===7.3&&d===23),'airport runway')
+assert(visuals.some(a=>a[0]==='#eee0be')&&islandSolids.length>=20,'residential detail')
+const allSolids=obstacles.concat(islandSolids)
+let driftFrames=0;
+for(const stop of [...stops,...DAVIS_STOPS]){
+  const car={x:0,z:61,heading:0,roadHeight:0,vx:0,vz:0,slip:0};
+  const route=classicRoute(car,stop,allSolids)
+  assert(route,stop.id)
+  const tour=makeClassicTour(car,route)
+  let arrived=false
+  for(let i=0;i<1340;i++){
+    arrived=tour.tick(1/60);
+    assert(classicIslandSurface(car.x,car.z),stop.id+' stayed aboard the road or island')
+    if(car.slip>1.55)driftFrames++
+    if(arrived)break
+  }
+  assert(arrived&&Math.hypot(stop.x-car.x,stop.z-car.z)<.1,stop.id+' arrived');
+  assert.equal(Math.hypot(car.vx,car.vz),0)
+}
+assert(driftFrames>30)
+assert(app.includes('onSelect:tourStop')&&app.includes('scrollIntoView')&&app.includes('Take wheel'))
+assert(app.indexOf('t.current?.cancelTour();re||x(!0)')>0)
+assert(scene.includes('if(tour&&Object.values(c).some(Boolean))cancelTour()'))
+console.log('Verified auto tours to 19 stops, residential details and airport; manual takeover is wired.')
+const lifecycle=scene.match(/function cancelTour\(\)\{.*?\}\nfunction driveTo\(.*?\n/s)?.[0]
+assert(lifecycle,'tour state must be testable')
+const control=Function('classicRoute','makeClassicTour',`
+ let tour=null,_={vx:38,vz:0},l=[],j=()=>{};
+ ${lifecycle}
+ return {driveTo,cancelTour,state:()=>({tour,speed:Math.hypot(_.vx,_.vz)})};
+`)(()=>[{x:0,z:0,h:0},{x:2,z:2,h:0}],()=>({tick:()=>true}))
+let arrival=0,cancelled=0
+assert(control.driveTo({},()=>arrival++,()=>cancelled++))
+control.cancelTour()
+assert.equal(control.state().tour,null)
+assert.equal(control.state().speed,24)
+assert.equal(cancelled,1)
+assert.equal(arrival,0,'manual takeover never opens the stale stop card')
