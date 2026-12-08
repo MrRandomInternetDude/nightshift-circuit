@@ -19,3 +19,11 @@ for(const [tag,script,css] of assets){
   const hash=createHash('sha384').update(body).digest('base64')
   assert(tag.includes('crossorigin="anonymous"') && tag.includes('integrity="sha384-'+hash+'"'))
 }
+
+assert(html.includes('index-classic-davis-r2.js') && html.includes('portfolio-classic-davis-r2.css'))
+assert(html.includes('circuit-loading'))
+const freshEntry=fs.readFileSync(new URL('../assets/index-classic-davis-r2.js',import.meta.url),'utf8')
+const freshScene=fs.readFileSync(new URL('../assets/scene-classic-davis-r2.js',import.meta.url),'utf8')
+assert(freshEntry.includes('./scene-classic-davis-r2.js')&&freshScene.includes('./index-classic-davis-r2.js'))
+assert(freshEntry.includes('./driving-classic-davis-r2.mjs'))
+assert(!freshEntry.includes('./scene-platform-v6.js')&&!freshScene.includes('./index-platform-v6.js'))

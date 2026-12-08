@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {stepDriving} from '../assets/driving-v4.mjs'
+import {stepDriving} from '../assets/driving-classic-davis-r2.mjs'
 import {DAVIS_STOPS,classicIslandSurface,advanceClassicIsland} from '../assets/davis-classic.mjs'
-const code=fs.readFileSync(new URL('../assets/index-platform-v6.js',import.meta.url),'utf8')
+const code=fs.readFileSync(new URL('../assets/index-classic-davis-r2.js',import.meta.url),'utf8')
 const src=code.match(/function S\(e,t\)\{.*?(?=var ae=)/)?.[0]
 assert(src,'shared game thumb gesture must remain wired')
 const thumb=Function('ie',src+';return S;')({forward:0,back:0,left:0,right:0,brake:false})

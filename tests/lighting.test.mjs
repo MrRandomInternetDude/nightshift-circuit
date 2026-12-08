@@ -23,7 +23,7 @@ for(const [mobile,limit,expected] of [[false,4096,1024],[true,4096,768],[true,51
   rig.dispose()
   assert(disposed)
 }
-const scene=fs.readFileSync(new URL('../assets/scene-platform-v6.js',import.meta.url),'utf8')
+const scene=fs.readFileSync(new URL('../assets/scene-classic-davis-r2.js',import.meta.url),'utf8')
 assert(scene.includes('batch.castShadow = items[0].castShadow'))
 assert(scene.includes('batch.receiveShadow = items[0].receiveShadow'))
 assert(scene.includes('mesh.castShadow=true'))
